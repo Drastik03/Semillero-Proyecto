@@ -2,6 +2,8 @@
 
 Este es el repositorio del proyecto del semillero del grupo GuayasIA.
 
+Repositorio en GitHub: [Drastik03/Semillero-Proyecto](https://github.com/Drastik03/Semillero-Proyecto).
+
 Proyecto final del Semillero de Inteligencia Artificial: desarrollo de un asistente conversacional que planifica rutas sobre el mapa real de Quito.
 
 ## Equipo 3 - TaxiAndes
@@ -57,11 +59,9 @@ También puede descargar el repositorio como ZIP:
 Desde una celda de Colab, clone el repositorio:
 
 ```python
-!git clone https://github.com/USUARIO/GuayasIA.git
-%cd /content/GuayasIA/Equipo_3_TaxiAndes
+!git clone https://github.com/Drastik03/Semillero-Proyecto.git
+%cd /content/Semillero-Proyecto/Equipo_3_TaxiAndes
 ```
-
-Reemplace `USUARIO` por el usuario o organización propietaria del repositorio.
 
 Si el archivo `.ipynb` se abre por separado, antes de ejecutar las rutas use:
 
