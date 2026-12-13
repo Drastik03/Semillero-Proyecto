@@ -10,6 +10,19 @@ Proyecto final del Semillero de Inteligencia Artificial: desarrollo de un asiste
 
 El asistente de TaxiAndes utiliza LangChain y Google Gemini para coordinar agentes especializados que consultan la normativa, ubican destinos y optimizan el recorrido del conductor.
 
+## Integrantes
+
+- Veas Noboa Johan
+- Mosquera Vergara George
+- Ponce Castro Jonathan
+- Lara Mazzini Kevin
+
+
+## Enlace del video explicativo de TaxiAndes:
+
+(insertar enlace del video)
+
+
 ### Requisitos principales
 
 - Construir los agentes con LangChain y Google Gemini como LLM y proveedor de embeddings.
@@ -33,6 +46,35 @@ GuayasIA/
     ├── datos_mapa/          # fichas de lugares y grafo de calles
     └── imagenes/            # imagen de prueba de la agenda
 ```
+
+## Arquitectura
+
+```mermaid
+flowchart LR
+    U[Conductor] --> O[Orquestador TaxiAndes]
+    O --> M[Agente multimodal<br/>agenda manuscrita]
+    O --> N[Agente de Normativa]
+    O --> L[Agente de Lugares]
+    O --> R[Agente de Rutas]
+    O --> C[Herramienta de Cobro]
+    O --> A[Agente de Acción]
+    N --> V[(Chroma<br/>normativa)]
+    L --> W[(Chroma<br/>lugares)]
+    R --> G[(Grafo vial GraphML<br/>NetworkX / OSMnx)]
+    A --> F[(registro_carreras.txt)]
+```
+
+### Agentes y herramientas
+
+| Componente | Responsabilidad |
+|---|---|
+| Orquestador (`Proyecto_TaxiAndes.ipynb`) | Mantiene los turnos con un `InMemorySaver` compartido y el mismo `thread_id`; delega consultas a las tools. |
+| Multimodal | Extrae agenda manuscrita a JSON con esquema fijo y valida campos; no inventa información ilegible. |
+| Normativa | Recupera secciones de ordenanza/reglamento y responde con citas. |
+| Lugares | Recupera fichas, devuelve coordenadas desde metadata y pide aclaración cuando hay ambigüedad. |
+| Rutas (`ordenar_carreras_taxiandes`) | Usa fuerza bruta para hasta seis carreras y compara con vecino más cercano y agenda original; el grafo se procesa localmente. |
+| Cobro (`calcular_cobro_local`) | Aplica tarifa por hora, espera por minuto, mínimos, recargos, descuentos y redondeo sin delegar aritmética al LLM. |
+| Acción | Valida y registra carreras terminadas, sin inventar datos obligatorios. |
 
 ## Abrir y ejecutar el proyecto en Google Colab
 
@@ -114,3 +156,22 @@ Ejecute al inicio del notebook:
    - `datos_mapa/`
    - `imagenes/`
 5. Reinicie el entorno si cambia una dependencia y vuelva a ejecutar todas las celdas.
+
+
+### Tokens y costo
+
+El orquestador cuenta por API los tokens consumidos por el modelo. La medición exacta necesita ejecutar la celda con una API key configurada; no se registra aquí un valor simulado.
+
+### Fuerza bruta frente a vecino más cercano
+
+La celda de `Proyecto_TaxiAndes.ipynb` se ejecutó sobre las cinco carreras de demostración y el grafo incluido (120 permutaciones); el origen supuesto es la primera recogida de la agenda. El ahorro se calcula frente al orden original: positivo significa menos km vacíos, negativo significa más.
+
+| Método | Orden | Km vacíos | Ahorro vs. agenda | Cumple horarios |
+|---|---|---:|---:|---|
+| Agenda original | Ana, Luis, Marta, Jorge, Sra. Carmen | 20,88 | 0,00 km | No |
+| Fuerza bruta, priorizando horarios/prioridad | Marta, Luis, Ana, Jorge, Sra. Carmen | 31,13 | −10,25 km | Sí |
+| Vecino más cercano | Ana, Marta, Jorge, Sra. Carmen, Luis | 19,53 | +1,35 km | No |
+| Fuerza bruta, mínimo de km sin restricciones horarias | Luis, Marta, Sra. Carmen, Jorge, Ana | 8,76 | +12,12 km | No |
+
+El plan operativo exacto prioriza no incumplir horarios y respetar prioridades antes de minimizar km; por eso aumenta el recorrido vacío frente a la agenda, que no cumple horarios. El mínimo geométrico y el vecino más cercano reducen km, pero tampoco cumplen los horarios, así que no son alternativas operativas válidas para esta prueba. Tiempos estimados: 14 km/h en hora pico y 22 km/h fuera de pico, sin tiempo de abordaje.
+
