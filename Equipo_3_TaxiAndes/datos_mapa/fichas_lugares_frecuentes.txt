@@ -1,0 +1,242 @@
+FUENTE: <escriba aquí de dónde salieron las coordenadas: OpenStreetMap (ox.geocode) o Geoportal de Quito>
+---
+CODIGO: TER-001
+NOMBRE: Terminal Terrestre Quitumbe
+TIPO: Terminal Terrestre
+PARROQUIA: Quitumbe
+SECTOR: Quitumbe
+CALLE: Av. Cóndor Ñan y Av. Mariscal Sucre
+REFERENCIA: Terminal interprovincial del sur de Quito, junto a la estación multimodal Metro Quitumbe y Ecovía
+LATITUD: -0.2925
+LONGITUD: -78.5544
+---
+CODIGO: TER-002
+NOMBRE: Terminal Terrestre Carcelén
+TIPO: Terminal Terrestre
+PARROQUIA: Carcelén
+SECTOR: Carcelén
+CALLE: Av. Eloy Alfaro y Calle Jaime Roldós Aguilera
+REFERENCIA: Terminal interprovincial del norte de Quito, sector industrial de Carcelén
+LATITUD: -0.0928
+LONGITUD: -78.4744
+---
+CODIGO: TER-003
+NOMBRE: Terminal Terrestre Río Coca
+TIPO: Terminal Microregional
+PARROQUIA: Jipijapa
+SECTOR: Río Coca
+CALLE: Av. Río Coca y Av. de los Shyris
+REFERENCIA: Estación de transferencia Ecovía y buses hacia los valles de Tumbaco y Cumbayá
+LATITUD: -0.1653
+LONGITUD: -78.4778
+---
+CODIGO: AER-001
+NOMBRE: Aeropuerto Internacional Mariscal Sucre
+TIPO: Aeropuerto
+PARROQUIA: Tababela
+SECTOR: Tababela
+CALLE: Conector Alpachaca
+REFERENCIA: Aeropuerto de Quito en Tababela, acceso por Ruta Viva o vía Collas
+LATITUD: -0.1292
+LONGITUD: -78.3575
+---
+CODIGO: HOS-001
+NOMBRE: Hospital de Especialidades Eugenio Espejo
+TIPO: Hospital
+PARROQUIA: Itchimbía
+SECTOR: El Dorado
+CALLE: Av. Gran Colombia y Calle Yaguachi
+REFERENCIA: Frente al Parque La Alameda y la Maternidad Isidro Ayora, sector El Dorado
+LATITUD: -0.2144
+LONGITUD: -78.4997
+---
+CODIGO: HOS-002
+NOMBRE: Hospital de Especialidades Carlos Andrade Marín (HCAM - IESS)
+TIPO: Hospital
+PARROQUIA: Belisario Quevedo
+SECTOR: Miraflores
+CALLE: Av. Universitaria y Calle Ayacucho
+REFERENCIA: Hospital principal del IESS en Quito, diagonal a la Universidad Central
+LATITUD: -0.2036
+LONGITUD: -78.5042
+---
+CODIGO: HOS-003
+NOMBRE: Hospital Metropolitano
+TIPO: Hospital
+PARROQUIA: Rumipamba
+SECTOR: Mariana de Jesús
+CALLE: Av. Mariana de Jesús Oe8 y Calle Nicolás Arteta
+REFERENCIA: Junto a la Av. Occidental, sector Mariana de Jesús
+LATITUD: -0.1836
+LONGITUD: -78.5019
+---
+CODIGO: HOS-004
+NOMBRE: Hospital Vozandes Quito
+TIPO: Hospital
+PARROQUIA: Rumipamba
+SECTOR: Iñaquito
+CALLE: Calle Villalengua Oe2-37 y Av. 10 de Agosto
+REFERENCIA: A dos cuadras de la Av. 10 de Agosto y Av. América, sector Granda Centeno
+LATITUD: -0.1758
+LONGITUD: -78.4922
+---
+CODIGO: HOS-005
+NOMBRE: Hospital Gineco Obstétrico Isidro Ayora
+TIPO: Hospital
+PARROQUIA: Itchimbía
+SECTOR: El Dorado
+CALLE: Av. Gran Colombia N14-66 y Calle Luis Sodiro
+REFERENCIA: Maternidad Isidro Ayora, junto al Hospital Eugenio Espejo y Parque La Alameda
+LATITUD: -0.2167
+LONGITUD: -78.5011
+---
+CODIGO: HOS-006
+NOMBRE: Hospital General Enrique Garcés
+TIPO: Hospital
+PARROQUIA: Chilibulo
+SECTOR: El Pintado
+CALLE: Av. Enrique Garcés y Calle Chilibulo
+REFERENCIA: Hospital del sur de Quito, sector El Pintado / Chilibulo
+LATITUD: -0.2547
+LONGITUD: -78.5322
+---
+CODIGO: HOS-007
+NOMBRE: Hospital General Docente de Calderón
+TIPO: Hospital
+PARROQUIA: Calderón
+SECTOR: Calderón
+CALLE: Calle Giovanni Calles y Calle Derby
+REFERENCIA: Hospital público principal de la parroquia Calderón, extremo norte
+LATITUD: -0.0958
+LONGITUD: -78.4239
+---
+CODIGO: HOS-008
+NOMBRE: Hospital Padre Carollo Un Canto a la Vida
+TIPO: Hospital
+PARROQUIA: Quitumbe
+SECTOR: Guamaní
+CALLE: Av. Rumichaca Ñan y Calle Matilde Álvarez
+REFERENCIA: Fundación Tierra Nueva, sur de Quito cerca de Quitumbe
+LATITUD: -0.3089
+LONGITUD: -78.5497
+---
+CODIGO: HOS-009
+NOMBRE: Hospital Oncológico SOLCA Quito
+TIPO: Hospital
+PARROQUIA: Kennedy
+SECTOR: Jipijapa
+CALLE: Av. Eloy Alfaro y Calle Los Pinos
+REFERENCIA: Núcleo de Quito de SOLCA, sector Eloy Alfaro norte
+LATITUD: -0.1558
+LONGITUD: -78.4731
+---
+CODIGO: CC-001
+NOMBRE: Centro Comercial Quicentro Shopping
+TIPO: Centro Comercial
+PARROQUIA: Iñaquito
+SECTOR: La Carolina
+CALLE: Av. Naciones Unidas y Av. 6 de Diciembre
+REFERENCIA: Frente al Parque La Carolina y Estadio Olímpico Atahualpa
+LATITUD: -0.1764
+LONGITUD: -78.4792
+---
+CODIGO: CC-002
+NOMBRE: Centro Comercial Iñaquito (CCI)
+TIPO: Centro Comercial
+PARROQUIA: Iñaquito
+SECTOR: Iñaquito
+CALLE: Av. Amazonas y Av. Naciones Unidas
+REFERENCIA: Esquina de Av. Amazonas y Naciones Unidas, sector financiero norte
+LATITUD: -0.1753
+LONGITUD: -78.4853
+---
+CODIGO: CC-003
+NOMBRE: Centro Comercial Mall El Jardín
+TIPO: Centro Comercial
+PARROQUIA: Iñaquito
+SECTOR: La Carolina
+CALLE: Av. de la República y Av. Amazonas
+REFERENCIA: Frente al Parque La Carolina, lado occidental sobre Av. Amazonas
+LATITUD: -0.1847
+LONGITUD: -78.4844
+---
+CODIGO: CC-004
+NOMBRE: Centro Comercial El Bosque
+TIPO: Centro Comercial
+PARROQUIA: Cochapamba
+SECTOR: El Bosque
+CALLE: Av. Edmundo Carvajal y Av. Mariscal Sucre (Occidental)
+REFERENCIA: Sector El Bosque, acceso por Av. Occidental
+LATITUD: -0.1636
+LONGITUD: -78.4983
+---
+CODIGO: CC-005
+NOMBRE: Centro Comercial Condado Shopping
+TIPO: Centro Comercial
+PARROQUIA: El Condado
+SECTOR: El Condado
+CALLE: Av. Mariscal Sucre y Av. John F. Kennedy
+REFERENCIA: Noroccidente de Quito, intersección Av. Occidental y Av. de la Prensa
+LATITUD: -0.1061
+LONGITUD: -78.4969
+---
+CODIGO: CC-006
+NOMBRE: Centro Comercial El Recreo
+TIPO: Centro Comercial
+PARROQUIA: Chimbacalle
+SECTOR: El Recreo
+CALLE: Av. Pedro Vicente Maldonado S11-122
+REFERENCIA: Junto a la estación multimodal El Recreo del Trolebús y Metro de Quito
+LATITUD: -0.2519
+LONGITUD: -78.5214
+---
+CODIGO: CC-007
+NOMBRE: Centro Comercial Quicentro Sur
+TIPO: Centro Comercial
+PARROQUIA: Quitumbe
+SECTOR: Quitumbe
+CALLE: Av. Morán Valverde y Av. Quitumbe Ñan
+REFERENCIA: Centro comercial principal del sur de Quito, sector Quitumbe
+LATITUD: -0.2856
+LONGITUD: -78.5439
+---
+CODIGO: CC-008
+NOMBRE: Centro Comercial Scala Shopping
+TIPO: Centro Comercial
+PARROQUIA: Cumbayá
+SECTOR: Cumbayá
+CALLE: Av. Interoceánica y Pasaje El Valle
+REFERENCIA: Valle de Cumbayá, junto al Hospital de los Valles y USFQ
+LATITUD: -0.2039
+LONGITUD: -78.4367
+---
+CODIGO: CC-009
+NOMBRE: Centro Comercial Paseo San Francisco
+TIPO: Centro Comercial
+PARROQUIA: Cumbayá
+SECTOR: Cumbayá
+CALLE: Av. Interoceánica y Calle Francisco de Orellana
+REFERENCIA: Frente al Parque Central de Cumbayá y Universidad San Francisco de Quito
+LATITUD: -0.2019
+LONGITUD: -78.4331
+---
+CODIGO: CC-010
+NOMBRE: Centro Comercial Plaza de las Américas
+TIPO: Centro Comercial
+PARROQUIA: Rumipamba
+SECTOR: Mariana de Jesús
+CALLE: Av. de la República y Av. América
+REFERENCIA: Intersección Av. América y Av. República, norte de Quito
+LATITUD: -0.1819
+LONGITUD: -78.4939
+---
+CODIGO: CC-011
+NOMBRE: Centro Comercial San Luis Shopping
+TIPO: Centro Comercial
+PARROQUIA: Sangolquí
+SECTOR: San Rafael
+CALLE: Av. General Rumiñahui e Isla Santa Clara
+REFERENCIA: Valle de los Chillos, sector triángulo de San Rafael
+LATITUD: -0.3081
+LONGITUD: -78.4525
+---

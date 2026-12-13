@@ -40,3 +40,4 @@ chroma/
 registro_carreras.txt
 repomix-output.xml
 .env.*
+chroma_db/
