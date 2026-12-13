@@ -20,7 +20,7 @@ El asistente de TaxiAndes utiliza LangChain y Google Gemini para coordinar agent
 
 ## Enlace del video explicativo de TaxiAndes:
 
-(insertar enlace del video)
+https://1drv.ms/v/c/b8e2c928d6693399/IQDvDxvMgGDITJAWdu9k3K4KAegIGmel2Z2wTSFkkGcxg6Q?e=IPGeMi
 
 
 ### Requisitos principales
