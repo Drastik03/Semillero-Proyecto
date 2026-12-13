@@ -162,6 +162,19 @@ Ejecute al inicio del notebook:
 
 El orquestador cuenta por API los tokens consumidos por el modelo. La medición exacta necesita ejecutar la celda con una API key configurada; no se registra aquí un valor simulado.
 
+## Experimentos
+
+### `top_k=1` frente a `top_k=3`
+
+La salida guardada del experimento en `agente1_y_2.ipynb` consulta simultáneamente el descuento por discapacidad y la velocidad de planificación:
+
+| `top_k` | Secciones recuperadas | Resultado observado |
+|---:|---|---|
+| 1 | Ordenanza §5 | “No tengo esa información”; faltaron las secciones de descuento y velocidad. |
+| 3 | Ordenanza §§5 y 7; Reglamento §5 | Respondió ambas preguntas con citas. |
+
+Para esa consulta compuesta rindió mejor `top_k=3`. Es una sola ejecución guardada, no una evaluación estadística; un `top_k` mayor también puede traer ruido y más contexto.
+
 ### Fuerza bruta frente a vecino más cercano
 
 La celda de `Proyecto_TaxiAndes.ipynb` se ejecutó sobre las cinco carreras de demostración y el grafo incluido (120 permutaciones); el origen supuesto es la primera recogida de la agenda. El ahorro se calcula frente al orden original: positivo significa menos km vacíos, negativo significa más.
@@ -175,3 +188,11 @@ La celda de `Proyecto_TaxiAndes.ipynb` se ejecutó sobre las cinco carreras de d
 
 El plan operativo exacto prioriza no incumplir horarios y respetar prioridades antes de minimizar km; por eso aumenta el recorrido vacío frente a la agenda, que no cumple horarios. El mínimo geométrico y el vecino más cercano reducen km, pero tampoco cumplen los horarios, así que no son alternativas operativas válidas para esta prueba. Tiempos estimados: 14 km/h en hora pico y 22 km/h fuera de pico, sin tiempo de abordaje.
 
+## Datos y limitaciones
+
+- `datos_mapa/fichas_lugares_frecuentes.txt` contiene 25 fichas exportadas del notebook del equipo: 24 existentes más la Basílica del Voto Nacional. Cada ficha documenta OSM (`ox.geocode`) / Geoportal como fuente declarada. Las coordenadas se conservaron de los datos del equipo y **no se revalidaron contra esos servicios durante esta exportación**; verificar antes de uso operativo.
+- `fichas_lugares_referencia.txt` se conserva sin cambios.
+- `grafo_taxiandes_drive.graphml` cubre el área urbana indicada en el enunciado, no Tababela. Los trayectos urbanos usan caminos reales de NetworkX; aeropuerto usa el supuesto operativo configurable de **35 km y 45 min** fuera del grafo y tarifa fija de **USD 26,00**, sin descuento. Ese tiempo/distancia son supuestos de demo, no mediciones cartográficas.
+- Tarifas y normas del proyecto son ficticias para evaluación y no representan tarifas vigentes de Quito.
+- El mapa marca en azul los tramos con pasajero, en naranja discontinuo los tramos en vacío y numera las paradas. Una conexión de aeropuerto, fuera del grafo, se dibuja esquemática y se etiqueta como tal.
+- Las coordenadas y los nombres recuperados pueden ser incompletos o ambiguos; revisar las advertencias y pedir confirmación antes de despachar.
