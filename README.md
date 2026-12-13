@@ -10,35 +10,43 @@ Proyecto final del Semillero de Inteligencia Artificial: desarrollo de un asiste
 
 El asistente de TaxiAndes utiliza LangChain y Google Gemini para coordinar agentes especializados que consultan la normativa, ubican destinos y optimizan el recorrido del conductor.
 
-### Requisitos principales
+## Integrantes
 
-- Construir los agentes con LangChain y Google Gemini como LLM y proveedor de embeddings.
-- Crear una colección independiente de Chroma para la normativa, usando los archivos `.txt` de `base_conocimiento/`.
-- Crear una colección independiente de Chroma para los lugares, usando una ficha por lugar y almacenando la latitud y longitud en la metadata.
-- Calcular las rutas mediante una tool propia con Dijkstra, el grafo de calles y el algoritmo correspondiente a TaxiAndes. El LLM no debe inventar distancias ni rutas.
-- Incluir como mínimo el agente multimodal de imagen o el agente de acción.
-- Entregar el código fuente, este README y un video de máximo 10 minutos con la participación de todos los integrantes.
+- Veas Noboa Johan
+- Mosquera Vergara George
+- Ponce Castro Jonathan
+- Lara Mazzini Kevin
 
-Las exposiciones comienzan la semana del **14 al 18 de diciembre de 2026**.
+## Arquitectura
 
-## Estructura del proyecto
-
-```text
-GuayasIA/
-├── 00_Lineamientos_Generales.md
-├── README.md
-└── Equipo_3_TaxiAndes/
-    ├── Enunciado_TaxiAndes.md
-    ├── base_conocimiento/   # normativa para el agente RAG
-    ├── datos_mapa/          # fichas de lugares y grafo de calles
-    └── imagenes/            # imagen de prueba de la agenda
+```mermaid
+flowchart LR
+    U[Conductor] --> O[Orquestador TaxiAndes]
+    O --> M[Agente multimodal<br/>agenda manuscrita]
+    O --> N[Agente de Normativa]
+    O --> L[Agente de Lugares]
+    O --> R[Agente de Rutas]
+    O --> C[Herramienta de Cobro]
+    O --> A[Agente de Acción]
+    N --> V[(Chroma<br/>normativa)]
+    L --> W[(Chroma<br/>lugares)]
+    R --> G[(Grafo vial GraphML<br/>NetworkX / OSMnx)]
+    A --> F[(registro_carreras.txt)]
 ```
 
-## Abrir y ejecutar el proyecto en Google Colab
+### Agentes y herramientas
 
-El desarrollo debe guardarse como un notebook Jupyter con extensión `.ipynb`.
+| Componente | Responsabilidad |
+|---|---|
+| Orquestador (`Proyecto_TaxiAndes.ipynb`) | Mantiene los turnos con un `InMemorySaver` compartido y el mismo `thread_id`; delega consultas a las tools. |
+| Multimodal | Extrae agenda manuscrita a JSON con esquema fijo y valida campos; no inventa información ilegible. |
+| Normativa (`src/agentes/agente_normativa.py`) | Recupera secciones de ordenanza/reglamento y responde con citas. |
+| Lugares (`src/agentes/agente_lugares.py`) | Recupera fichas, devuelve coordenadas desde metadata y pide aclaración cuando hay ambigüedad. |
+| Rutas (`ordenar_carreras_taxiandes`) | Usa fuerza bruta para hasta seis carreras y compara con vecino más cercano y agenda original; el grafo se procesa localmente. |
+| Cobro (`calcular_cobro_local`) | Aplica tarifa por hora, espera por minuto, mínimos, recargos, descuentos y redondeo sin delegar aritmética al LLM. |
+| Acción (`agente_accion.py`) | Valida y registra carreras terminadas, sin inventar datos obligatorios. |
 
-El notebook inicial del equipo es [Proyecto_TaxiAndes.ipynb](./Equipo_3_TaxiAndes/Proyecto_TaxiAndes.ipynb). Contiene el encabezado, los integrantes y la configuración inicial para Google Colab.
+## Ejecución
 
 ### 1. Abrir el notebook desde GitHub
 
@@ -114,3 +122,50 @@ Ejecute al inicio del notebook:
    - `datos_mapa/`
    - `imagenes/`
 5. Reinicie el entorno si cambia una dependencia y vuelva a ejecutar todas las celdas.
+
+
+## Experimentos
+
+### `top_k=1` frente a `top_k=3`
+
+La salida guardada del experimento en `agente1_y_2.ipynb` consulta simultáneamente el descuento por discapacidad y la velocidad de planificación:
+
+| `top_k` | Secciones recuperadas | Resultado observado |
+|---:|---|---|
+| 1 | Ordenanza §5 | “No tengo esa información”; faltaron las secciones de descuento y velocidad. |
+| 3 | Ordenanza §§5 y 7; Reglamento §5 | Respondió ambas preguntas con citas. |
+
+Para esa consulta compuesta rindió mejor `top_k=3`. Es una sola ejecución guardada, no una evaluación estadística; un `top_k` mayor también puede traer ruido y más contexto.
+
+### Tokens y costo
+
+El notebook contiene una celda que cuenta por API los tokens de los tres archivos de fichas y compara el total con la ventana de entrada del modelo. El grafo GraphML **no se serializa ni se envía al LLM**: la tool lo procesa con NetworkX/OSMnx, por lo que su aporte al prompt es cero tokens. Por conversación, contabiliza `usage_metadata` de cada llamada: `entrada × USD 0,25/1M + salida × USD 1,50/1M` (tarifa estándar publicada; comprobar precios antes de una demo). La medición exacta necesita ejecutar la celda con una API key configurada; no se registra aquí un valor simulado.
+
+### Fuerza bruta frente a vecino más cercano
+
+La celda de `Proyecto_TaxiAndes.ipynb` se ejecutó sobre las cinco carreras de demostración y el grafo incluido (120 permutaciones); el origen supuesto es la primera recogida de la agenda. El ahorro se calcula frente al orden original: positivo significa menos km vacíos, negativo significa más.
+
+| Método | Orden | Km vacíos | Ahorro vs. agenda | Cumple horarios |
+|---|---|---:|---:|---|
+| Agenda original | Ana, Luis, Marta, Jorge, Sra. Carmen | 20,88 | 0,00 km | No |
+| Fuerza bruta, priorizando horarios/prioridad | Marta, Luis, Ana, Jorge, Sra. Carmen | 31,13 | −10,25 km | Sí |
+| Vecino más cercano | Ana, Marta, Jorge, Sra. Carmen, Luis | 19,53 | +1,35 km | No |
+| Fuerza bruta, mínimo de km sin restricciones horarias | Luis, Marta, Sra. Carmen, Jorge, Ana | 8,76 | +12,12 km | No |
+
+El plan operativo exacto prioriza no incumplir horarios y respetar prioridades antes de minimizar km; por eso aumenta el recorrido vacío frente a la agenda, que no cumple horarios. El mínimo geométrico y el vecino más cercano reducen km, pero tampoco cumplen los horarios, así que no son alternativas operativas válidas para esta prueba. Tiempos estimados: 14 km/h en hora pico y 22 km/h fuera de pico, sin tiempo de abordaje.
+
+## Datos y limitaciones
+
+- `datos_mapa/fichas_lugares_frecuentes.txt` contiene 25 fichas exportadas del notebook del equipo: 24 existentes más la Basílica del Voto Nacional. Cada ficha documenta OSM (`ox.geocode`) / Geoportal como fuente declarada. Las coordenadas se conservaron de los datos del equipo y **no se revalidaron contra esos servicios durante esta exportación**; verificar antes de uso operativo.
+- `fichas_lugares_referencia.txt` se conserva sin cambios.
+- `grafo_taxiandes_drive.graphml` cubre el área urbana indicada en el enunciado, no Tababela. Los trayectos urbanos usan caminos reales de NetworkX; aeropuerto usa el supuesto operativo configurable de **35 km y 45 min** fuera del grafo y tarifa fija de **USD 26,00**, sin descuento. Ese tiempo/distancia son supuestos de demo, no mediciones cartográficas.
+- Tarifas y normas del proyecto son ficticias para evaluación y no representan tarifas vigentes de Quito.
+- El mapa marca en azul los tramos con pasajero, en naranja discontinuo los tramos en vacío y numera las paradas. Una conexión de aeropuerto, fuera del grafo, se dibuja esquemática y se etiqueta como tal.
+- Las coordenadas y los nombres recuperados pueden ser incompletos o ambiguos; revisar las advertencias y pedir confirmación antes de despachar.
+
+## Referencias
+
+- [Ordenanza y reglamento ficticios](./Equipo_3_TaxiAndes/base_conocimiento/)
+- [Enunciado TaxiAndes](./Equipo_3_TaxiAndes/Enunciado_TaxiAndes.md)
+- [Documentación del modelo y ventana de contexto](https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite)
+- [Precios de Gemini API](https://ai.google.dev/gemini-api/docs/pricing)
